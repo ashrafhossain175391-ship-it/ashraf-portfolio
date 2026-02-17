@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashraf Hossain Asif - Ad Operations Specialist & Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #0ea5e9;
+            --neutral: #475569;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --text-light: #f8fafc;
+            --surface: #ffffff;
+            --surface-muted: #f8fafc;
+            --background: #edf1f7;
+            --header-height: 88px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text-dark);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 5%;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .navbar a {
+            margin: 0 0.75rem;
+            color: var(--neutral);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .btn-download {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 8px 18px rgba(29,78,216,0.25);
+        }
+
+        .hero {
+            min-height: 70vh;
+            padding: 6rem 5% 4rem;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(29,78,216,0.9));
+            color: var(--text-light);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h3 {
+            font-weight: 500;
+            color: rgba(248,250,252,0.85);
+        }
+
+        section {
+            padding: 3.5rem 5%;
+            background: var(--surface);
+            margin: 2.5rem 5%;
+            border-radius: 1.75rem;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.07);
+        }
+
+        section[id] {
+            scroll-margin-top: calc(var(--header-height) + 32px);
+        }
+
+        section h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .expertise-item,
+        .skill-category,
+        .project-card,
+        .contact-form {
+            background: var(--surface-muted);
+            border: 1px solid rgba(15,23,42,0.04);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 12px 30px rgba(15,23,42,0.07);
+        }
+
+        .modal {
+            display: none;
+        }
+
+        .btn-gallery,
+        .btn-submit {
+            background: var(--primary);
+            color: var(--text-light);
+            border: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-gallery:hover,
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(29,78,216,0.25);
+        }
+
+        .contact {
+            background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(237,241,247,0.95));
+        }
+
+        .contact p {
+            color: rgba(15,23,42,0.8);
+            max-width: 540px;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .dark-mode .contact p {
+            color: rgba(248,250,252,0.92);
+        }
+
+        .contact-form {
+            max-width: 720px;
+            margin: 2rem auto 0;
+            display: grid;
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 1px solid rgba(15,23,42,0.08);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fff;
+        }
+
+        .contact-form textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: 2px solid rgba(29,78,216,0.2);
+            border-color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(15,23,42,0.6);
+        }
+
+        .dark-mode {
+            background: #0f172a;
+            color: var(--text-light);
+        }
+
+        .dark-mode section {
+            background: #111a2f;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+
+        .dark-mode .header {
+            background: rgba(15,23,42,0.95);
+        }
+
+        .dark-mode .navbar a {
+            color: var(--text-light);
+        }
+
+        .dark-mode .expertise-item,
+        .dark-mode .skill-category,
+        .dark-mode .project-card,
+        .dark-mode .contact-form {
+            background: linear-gradient(145deg, #1e293b, #111827);
+            border-color: rgba(248,250,252,0.08);
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+        <a href="#" class="logo">Ashraf H. Asif</a>
+        <nav class="navbar">
+            <a href="#about">About</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="toggle-switch">
+            <i class="fas fa-sun light-icon"></i>
+            <i class="fas fa-moon dark-icon"></i>
+            <input type="checkbox" id="dark-mode-toggle">
+            <label for="dark-mode-toggle" class="slider"></label>
+        </div>
+        <a href="ASIF_RESUME.pdf" download class="btn-download">Download CV <i class="fas fa-download"></i></a>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-right">
+            <h1>Hi, I'm Ashraf Hossain Asif</h1>
+            <h3>Ad Operations Specialist & CSE Graduate</h3>
+            <p>Bridging technology and performance: I leverage a Computer Science foundation to deliver high-precision, optimized digital advertising campaigns.</p>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 data-aos="fade-up">About Me</h2>
+        <div class="about-content" data-aos="fade-up" data-aos-delay="100">
+            <p>As a motivated Computer Science Engineer (Grad. 2022), I have a strong technical background in C, C++, and full-stack web development using HTML, CSS, and JavaScript. I have applied this analytical foundation in my job, working mainly in Ad Operations and Campaign Management at SEBPO (2022-2024).</p>
+            <p>A primary advantage I have is that my dual background allows me to execute strategic campaigns with a creative and analytical eye in unusual detail. This high level of critical thinking and error resolution was rewarded when I was selected as a Top Ten Star Performer at SEBPO. During my time there, I was instrumental in resolving a key creative and URL issue for a client during a crucial campaign, which mitigated the risk of campaign failure and showcased my commitment to quality assurance (QA).</p>
+            <div class="achievement-box" data-aos="zoom-in">
+                <p>Selected as a **Top Ten Star Performer** at SEBPO for critical thinking and error resolution, including a key incident where I identified a client's creative and URL discrepancy, preventing a significant campaign error.</p>
+            </div>
+            <p>I find my absolute passion in breaking complex tasks down to resolve technical issues and utilize data analytics to translate digital impressions into measurable consumer reach. I thrive on achieving high levels of precision in the face of dynamic challenges.</p>
+        </div>
+    </section>
+
+    <section class="expertise" id="expertise">
+        <h2 data-aos="fade-up">Core Expertise: Ad Operations & Performance</h2>
+        <div class="expertise-grid">
+            <div class="expertise-item" data-aos="fade-up">
+                <i class="fas fa-bullhorn"></i>
+                <h3>Campaign Management & Setup</h3>
+                <p>Setting up, managing, and ensuring smooth delivery for display, video, social, and performance campaigns. Expert in proper campaign planning to maximize consumer reach and impressions.</p>
+            </div>
+            <div class="expertise-item" data-aos="fade-up" data-aos-delay="150">
+                <i class="fas fa-code-branch"></i>
+                <h3>QA, Troubleshooting & Tagging</h3>
+                <p>Rigorous pre-launch and live ad monitoring, including A/B test validation and discrepancy resolution. Technical proficiency in implementing complex ad tags/pixels and basic HTML/CSS troubleshooting.</p>
+            </div>
+            <div class="expertise-item" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-chart-line"></i>
+                <h3>Optimization & Data Analytics</h3>
+                <p>Monitoring performance (CPM, CPC, CPA) and making adjustments to maximize delivery and performance. Generating crucial pacing/actualization reports and managing CRM data for accurate revenue analysis.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <h2 data-aos="fade-up">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category" data-aos="fade-right">
+                <h3>Programming & Web Dev</h3>
+                <ul>
+                    <li>C / C++</li>
+                    <li>JavaScript (JS)</li>
+                    <li>HTML & CSS (Website Building/Design)</li>
+                </ul>
+            </div>
+            <div class="skill-category" data-aos="fade-left">
+                <h3>Ad Tech Platforms</h3>
+                <ul>
+                    <li>Google Ad Manager (DFP)</li>
+                    <li>DSPs (Demand-Side Platforms)</li>
+                    <li>SSPs (Supply-Side Platforms)</li>
+                    <li>Ad Exchanges</li>
+                </ul>
+            </div>
+            <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+                <h3>Tools & Concepts</h3>
+                <ul>
+                    <li>VS Code</li>
+                    <li>Geo-fencing</li>
+                    <li>Ad Trafficking</li>
+                    <li>Data Analysis Tools</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 data-aos="fade-up">University Development Projects</h2>
+        <p class="subtitle">Showcasing my foundational engineering and development skills.</p>
+        
+        <div class="project-grid">
+            <div class="project-card" data-aos="zoom-in" data-project-key="agri">
+                
+
+
+                <h3>IOT Agricultural System (SIM800L)</h3>
+                <p>Automated monitoring and control system for agriculture using IoT devices and SIM technology for remote alerts.</p>
+            </div>
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="150" data-project-key="parking">
+                
+
+
+                <h3>Digital Parking System (ESP32)</h3>
+                <p>Real-time parking management using ESP32, aiming to improve urban traffic flow and space allocation.</p>
+            </div>
+            <div class="project-card" data-aos="zoom-in" data-aos-delay="300" data-project-key="vendor">
+                
+                <h3>Portfolio/Food Vendor Website</h3>
+                <p>Created a portfolio-related website simulating a fully working food vendor system, showcasing HTML, CSS, and JS skills.</p>
+            </div>
+            </div>
+        
+        <div id="projectModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3 id="modal-title"></h3>
+                <div id="modal-details"></div>
+                <div id="modal-images" class="gallery-images">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 data-aos="fade-up">Get in Touch</h2>
+        <p data-aos="fade-up" data-aos-delay="100">Ready to discuss campaign performance or technical implementation? Let's connect.</p>
+        <form class="contact-form" data-aos="fade-up" data-aos-delay="200">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Ashraf Hossain Asif</p>
+        <div class="social-links">
+            <a href="[Your LinkedIn URL]" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="[Your GitHub URL]" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+        
+        // Dark Mode Logic (Place this in a separate 'script.js' file for best practice)
+        const toggle = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+        
+        toggle.addEventListener('change', () => {
+            body.classList.toggle('dark-mode');
+        });
+
+        // Simple Project Gallery Logic (Place this in a separate 'script.js' file)
+        const modal = document.getElementById('projectModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const projectCards = document.querySelectorAll('.project-card button');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDetails = document.getElementById('modal-details');
+        
+        const projectData = {
+            'agri': {
+                title: 'IOT-Based Agricultural System',
+                details: 'Used sensors (e.g., soil moisture, temperature) and SIM800L module for remote data transmission and automated watering control. Focus: Embedded C, Hardware-Software Integration.',
+                images: ['', '']
+            },
+            'parking': {
+                title: 'Digital Parking System',
+                details: 'Implemented a smart parking solution using an ESP32 microcontroller to monitor space occupancy and display real-time availability. Focus: Microcontroller programming, basic IoT networking.',
+                images: ['', '']
+            },
+            'vendor': {
+                title: 'Portfolio/Food Vendor Website',
+                details: 'Full-stack development exercise creating a functional portfolio/ordering system. Focus: HTML structure, CSS design/responsiveness, and JavaScript interactivity (e.g., cart functionality).',
+                images: ['[Screenshot of the website homepage]', '[Screenshot of the ordering page]']
+            }
+            // Add other projects here...
+        };
+
+        projectCards.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const key = e.target.closest('.project-card').dataset.projectKey;
+                const data = projectData[key];
+                
+                modalTitle.textContent = data.title;
+                modalDetails.innerHTML = `<p>${data.details}</p>`;
+                
+                // You would dynamically insert image tags here
+                // Example: modalImages.innerHTML = data.images.map(src => `<img src="${src}" alt="Project Photo">`).join('');
+
+                modal.style.display = 'block';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+    </body>
+</html>
